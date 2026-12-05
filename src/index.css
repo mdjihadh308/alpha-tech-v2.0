@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-bn: "Tiro Bangla", "Noto Sans Bengali", serif;
+
+  /* Core Brand Palette */
+  --color-primary: #2563EB;
+  --color-primary-dark: #1E3A8A;
+  --color-secondary: #1E3A8A;
+  --color-accent: #38BDF8;
+  --color-navy-900: #0F172A;
+  --color-navy-850: #0F172A;
+  --color-navy-800: #1E3A8A;
+  --color-navy-700: #1E293B;
+  --color-accent-orange: #38BDF8;
+  --color-brand-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-dark: #0F172A;
+
+  /* Semantic Status & UI Tokens */
+  --color-success: #16A34A;
+  --color-success-dark: #15803D;
+  --color-danger: #DC2626;
+  --color-danger-dark: #B91C1C;
+  --color-warning: #D97706;
+  --color-border: #E2E8F0;
+
+  /* Radii Scale */
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-3xl: 24px;
+  --radius-4xl: 28px;
+  --radius-5xl: 36px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-brand-bg text-slate-800 antialiased font-sans overflow-x-clip;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply outline-none ring-2 ring-[#2563EB]/40 ring-offset-1;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/75 backdrop-blur-md border border-white/25 shadow-sm;
+  }
+
+  .minimal-shadow {
+    box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px 0 rgba(15, 23, 42, 0.03);
+  }
+
+  .premium-card {
+    @apply bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-all duration-200;
+  }
+
+  .card-surface {
+    @apply bg-white rounded-2xl border border-slate-200/80 shadow-xs;
+  }
+
+  .card-elevated {
+    @apply bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm;
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-heading {
+    @apply font-display font-extrabold text-slate-900 tracking-tight;
+  }
+
+  .admin-panel-card {
+    @apply bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 sm:p-6;
+  }
+
+  .input-label {
+    @apply block text-[11px] font-bold uppercase tracking-wider text-slate-500;
+  }
+
+  .input-control {
+    @apply w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:bg-white focus:border-[#2563EB] focus:ring-3 focus:ring-[#2563EB]/15 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-sm;
+  }
+  .glass-dark {
+    @apply bg-slate-900/70 backdrop-blur-xl border border-white/10 shadow-sm;
+  }
+  .hide-scrollbar::-webkit-scrollbar,
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar,
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-slate-50 rounded-full;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-200 rounded-full hover:bg-slate-300;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #e2e8f0;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer::after {
+    animation: none;
+    display: none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-50;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+}
